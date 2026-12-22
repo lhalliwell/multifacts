@@ -193,6 +193,9 @@ export function importStateJson(jsonStr) {
 }
 
 export function resetAllState() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (_) {}
   const fresh = createDefaultState();
   saveState(fresh);
   return fresh;

@@ -651,7 +651,9 @@ function hidePinPrompt() {
 function clearResetConfirm() {
   resetConfirmPending = false;
   clearTimeout(resetConfirmTimer);
-  $('btn-reset-data').textContent = 'Reset All Progress';
+  const btn = $('btn-reset-data');
+  btn.textContent = 'Reset All Progress';
+  btn.classList.remove('confirming');
 }
 
 /* ==================== EVENTS ==================== */
@@ -821,9 +823,11 @@ function bindEvents() {
   $('btn-reset-data').addEventListener('click', () => {
     if (!resetConfirmPending) {
       resetConfirmPending = true;
-      $('btn-reset-data').textContent = 'Tap again to confirm reset';
+      const btn = $('btn-reset-data');
+      btn.textContent = 'Tap again to confirm reset!';
+      btn.classList.add('confirming');
       clearTimeout(resetConfirmTimer);
-      resetConfirmTimer = setTimeout(clearResetConfirm, 4000);
+      resetConfirmTimer = setTimeout(clearResetConfirm, 6000);
       return;
     }
     clearResetConfirm();

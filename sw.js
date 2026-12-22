@@ -1,5 +1,5 @@
 /* BearFacts Service Worker — bump CACHE_VERSION whenever you deploy new code or rewards */
-const CACHE_VERSION = 'bearfacts-v12';
+const CACHE_VERSION = 'bearfacts-v13';
 
 const APP_SHELL = [
   './',
@@ -58,11 +58,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (/\.(mp4|mov|webm|m4v|mp3|m4a)$/i.test(url.pathname)) return;
 
-  // Network-first for HTML and rewards catalog so updates show up immediately when online
+  // Network-first for HTML, JS, CSS, and rewards catalog so updates apply immediately when online
+  // (falls back to cache when offline!)
   const isFreshFirst =
     req.mode === 'navigate' ||
     url.pathname.endsWith('catalog.json') ||
-    url.pathname.endsWith('.html');
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css');
 
   if (isFreshFirst) {
     event.respondWith(
