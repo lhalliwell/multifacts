@@ -1473,6 +1473,48 @@ html, body {
   gap: 8px;
 }
 
+.pin-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pin-input {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--cocoa);
+  background: var(--bg);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.pin-input:focus {
+  border-color: var(--sprout);
+}
+
+.pin-ok-btn {
+  width: auto;
+  padding: 9px 18px;
+  font-size: 0.92rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #3C8632;
+}
+
+.pin-error {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #B42336;
+}
+
 /* ==================== TOAST & CONFETTI ==================== */
 .toast {
   position: fixed;

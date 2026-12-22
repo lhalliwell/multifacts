@@ -1,5 +1,5 @@
 /* BearFacts Service Worker — bump CACHE_VERSION whenever you deploy new code or rewards */
-const CACHE_VERSION = 'bearfacts-v11';
+const CACHE_VERSION = 'bearfacts-v12';
 
 const APP_SHELL = [
   './',

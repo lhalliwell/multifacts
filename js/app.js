@@ -41,12 +41,15 @@ import {
 import { launchConfetti } from './confetti.js';
 
 const ROUND_SIZE = 15;
+const PREVIEW_PIN = '1254';
 
 let state = loadState();
 let catalog = null;
 let currentView = 'home';
 let activeFactModalId = null;
 let activeRewardModalItem = null;
+let resetConfirmPending = false;
+let resetConfirmTimer = null;
 
 // Active practice session state
 let session = null;
@@ -634,7 +637,21 @@ function closeRewardModal() {
 /* ==================== SETTINGS & MEDIA TOOLS ==================== */
 function openParentModal() {
   $('chk-preview-all').checked = Boolean(state.settings.parentPreviewAll);
+  hidePinPrompt();
+  clearResetConfirm();
   $('modal-parent').classList.remove('hidden');
+}
+
+function hidePinPrompt() {
+  $('preview-pin-box').classList.add('hidden');
+  $('preview-pin-error').classList.add('hidden');
+  $('input-preview-pin').value = '';
+}
+
+function clearResetConfirm() {
+  resetConfirmPending = false;
+  clearTimeout(resetConfirmTimer);
+  $('btn-reset-data').textContent = 'Reset All Progress';
 }
 
 /* ==================== EVENTS ==================== */
@@ -730,13 +747,45 @@ function bindEvents() {
     }
   });
 
-  // Parent modal controls
+  // Settings modal controls
   $('btn-parent').addEventListener('click', openParentModal);
   $('chk-preview-all').addEventListener('change', (e) => {
-    state.settings.parentPreviewAll = e.target.checked;
-    saveState(state);
-    renderRewards();
-    showToast(e.target.checked ? 'Preview Mode ON 👀' : 'Preview Mode OFF');
+    if (e.target.checked) {
+      // Require passcode 1254 before enabling Preview All Treasures
+      e.target.checked = false;
+      $('preview-pin-error').classList.add('hidden');
+      $('preview-pin-box').classList.remove('hidden');
+      $('input-preview-pin').value = '';
+      $('input-preview-pin').focus();
+    } else {
+      state.settings.parentPreviewAll = false;
+      saveState(state);
+      hidePinPrompt();
+      renderRewards();
+      updateNavBadge();
+      showToast('Preview Mode OFF');
+    }
+  });
+
+  const submitPreviewPin = () => {
+    const val = $('input-preview-pin').value.trim();
+    if (val === PREVIEW_PIN) {
+      state.settings.parentPreviewAll = true;
+      saveState(state);
+      $('chk-preview-all').checked = true;
+      hidePinPrompt();
+      renderRewards();
+      updateNavBadge();
+      showToast('Preview Mode ON');
+    } else {
+      $('preview-pin-error').classList.remove('hidden');
+      $('input-preview-pin').value = '';
+      $('input-preview-pin').focus();
+    }
+  };
+  $('btn-pin-confirm').addEventListener('click', submitPreviewPin);
+  $('input-preview-pin').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') submitPreviewPin();
   });
 
   $('btn-export-data').addEventListener('click', () => {
@@ -760,6 +809,7 @@ function bindEvents() {
       renderHome();
       renderGrid();
       renderRewards();
+      updateNavBadge();
       openParentModal();
       showToast('Backup restored! ✨');
     } catch (err) {
@@ -769,14 +819,23 @@ function bindEvents() {
   });
 
   $('btn-reset-data').addEventListener('click', () => {
-    if (confirm('Reset all multiplication progress, stars, and unlocks?')) {
-      state = resetAllState();
-      renderHome();
-      renderGrid();
-      renderRewards();
-      $('modal-parent').classList.add('hidden');
-      showToast('Progress reset');
+    if (!resetConfirmPending) {
+      resetConfirmPending = true;
+      $('btn-reset-data').textContent = 'Tap again to confirm reset';
+      clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = setTimeout(clearResetConfirm, 4000);
+      return;
     }
+    clearResetConfirm();
+    hidePinPrompt();
+    state = resetAllState();
+    $('chk-preview-all').checked = false;
+    renderHome();
+    renderGrid();
+    renderRewards();
+    updateNavBadge();
+    $('modal-parent').classList.add('hidden');
+    showToast('All progress & treasures reset');
   });
 
   // Modal close buttons & backdrop taps

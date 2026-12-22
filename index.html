@@ -296,6 +296,20 @@
             </div>
             <input type="checkbox" id="chk-preview-all" />
           </label>
+          <div id="preview-pin-box" class="pin-box hidden">
+            <input
+              id="input-preview-pin"
+              class="pin-input"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="4"
+              placeholder="Enter code"
+              autocomplete="off"
+            />
+            <button id="btn-pin-confirm" class="btn-primary pin-ok-btn" type="button">OK</button>
+          </div>
+          <div id="preview-pin-error" class="pin-error hidden">Incorrect code</div>
         </div>
 
         <div class="parent-section parent-btn-row">

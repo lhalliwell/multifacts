@@ -123,16 +123,16 @@
     },
     {
       "id": "vid-05-hallway-curling",
-      "title": "Hallway Curling",
+      "title": "Hallway Bowling",
       "subtitle": "Grand Penguin: Tactical Bowling Pin",
       "type": "video",
       "src": "rewards/media/05-hallway-curling.mp4",
       "poster": "rewards/media/sticker-grand-penguin.svg",
       "loop": true,
       "accent": "#DFF2FF",
-      "badgeEmoji": "🥌",
+      "badgeEmoji": "🎳",
       "rarity": "special",
-      "message": "Honk. I am drifting. I am aerodynamic. I am Speed.",
+      "message": "Honk. I am aerodynamic. I am Speed. Strike.",
       "unlock": {
         "type": "masteredFacts",
         "count": 20,
@@ -157,8 +157,8 @@
     },
     {
       "id": "vid-06-lukes-diner",
-      "title": "Luke's Diner vs. Soda Shoppe",
-      "subtitle": "Window denied!",
+      "title": "Coffee Chaos at Luke's Diner",
+      "subtitle": "Way too much coffee for Abuelo Owl!",
       "type": "video",
       "src": "rewards/media/06-lukes-diner.mp4",
       "poster": "rewards/media/sticker-jong-bear.svg",
@@ -166,7 +166,7 @@
       "accent": "#FFF1BF",
       "badgeEmoji": "☕",
       "rarity": "special",
-      "message": "Window denied! We're closed!",
+      "message": "Note to self: decaf only for Abuelo Owl!",
       "unlock": {
         "type": "stars",
         "cost": 70,
@@ -245,7 +245,7 @@
     },
     {
       "id": "vid-10-pirate-king",
-      "title": "Pirate King Jong Bear",
+      "title": "The Royal Crowning",
       "subtitle": "VIP Nightstand Crown Finale",
       "type": "video",
       "src": "rewards/media/10-pirate-king.mp4",
