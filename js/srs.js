@@ -93,6 +93,8 @@ export function recordAttempt(fact, isCorrect, responseMs, now = Date.now(), isR
     ...fact,
     seen: fact.seen + 1,
     lastSeenAt: now,
+    // One-shot pin: once practiced in the next round, auto-unpin (SRS handles follow-ups naturally)
+    pinned: false,
     recent: [...(fact.recent || []), isCorrect].slice(-5)
   };
 
@@ -102,9 +104,10 @@ export function recordAttempt(fact, isCorrect, responseMs, now = Date.now(), isR
     const clampedMs = Math.max(400, Math.min(25000, responseMs || 3500));
     next.avgMs = fact.avgMs == null ? clampedMs : Math.round(fact.avgMs * 0.65 + clampedMs * 0.35);
 
-    // If this was an in-session retry right after a miss, keep it in box 1/2 so it still comes back soon
+    // If this was an in-session rematch right after a miss, hold its current tier
+    // (don't demote a slipped Strong fact, and schedule a short follow-up review)
     if (isRetryInSession) {
-      next.box = Math.max(1, Math.min(2, fact.box));
+      next.box = Math.max(1, fact.box);
       next.intervalHours = 6;
       next.dueAt = now + 6 * HOUR_MS;
       return { updatedFact: next, rating: 'hard', leveledUp: false };
@@ -137,10 +140,6 @@ export function recordAttempt(fact, isCorrect, responseMs, now = Date.now(), isR
     }
 
     next.dueAt = now + next.intervalHours * HOUR_MS;
-    // Unpin automatically once she gets it right twice in a row
-    if (next.pinned && next.streak >= 2) {
-      next.pinned = false;
-    }
 
     return {
       updatedFact: next,
@@ -149,11 +148,18 @@ export function recordAttempt(fact, isCorrect, responseMs, now = Date.now(), isR
     };
   }
 
-  // Wrong answer ("Again")
+  // Wrong answer ("Again") — graceful 1-tier step-down so a single fat-finger on
+  // Black Belt (4) or Strong (3) doesn't slam straight down to "Oh, fluff!" (1).
   next.lapses = fact.lapses + 1;
   next.streak = 0;
-  next.box = 1;
-  next.ease = Math.max(1.3, +(fact.ease - 0.25).toFixed(2));
+  if (fact.box >= 4) {
+    next.box = 3; // Black Belt -> Strong
+  } else if (fact.box === 3) {
+    next.box = 2; // Strong -> Training
+  } else {
+    next.box = 1; // New / Training / Oh, fluff! -> Oh, fluff!
+  }
+  next.ease = Math.max(1.3, +(fact.ease - 0.2).toFixed(2));
   next.intervalHours = 0;
   next.dueAt = now;
   next.lastWrongAt = now;
