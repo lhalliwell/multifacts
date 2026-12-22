@@ -1,5 +1,5 @@
 /* BearFacts Service Worker — bump CACHE_VERSION whenever you deploy new code or rewards */
-const CACHE_VERSION = 'bearfacts-v10';
+const CACHE_VERSION = 'bearfacts-v11';
 
 const APP_SHELL = [
   './',
@@ -14,6 +14,11 @@ const APP_SHELL = [
   './js/audio.js',
   './js/confetti.js',
   './rewards/catalog.json',
+  './rewards/media/sticker-jong-bear.svg',
+  './rewards/media/sticker-abuelo-owl.svg',
+  './rewards/media/sticker-grand-penguin.svg',
+  './rewards/media/sticker-gizmo.svg',
+  './rewards/media/sticker-paradise.svg',
   './icons/icon.svg',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',

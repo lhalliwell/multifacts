@@ -244,6 +244,7 @@ export function renderRewardFullMedia(item) {
           playsinline
           webkit-playsinline
           preload="metadata"
+          onerror="this.outerHTML='<div class=\\'video-coming-soon\\'><div class=\\'coming-ico\\'>${item.badgeEmoji || '🎬'}</div><div>Video coming soon!</div></div>'"
         ></video>
       </div>
     `;

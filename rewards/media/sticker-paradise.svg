@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FFF5F8"/>
+      <stop offset="100%" stop-color="#FFD4E0"/>
+    </radialGradient>
+    <radialGradient id="redfur" cx="44%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#EB5468"/>
+      <stop offset="100%" stop-color="#BD293E"/>
+    </radialGradient>
+    <filter id="sticker" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#8C2234" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="240" height="240" rx="28" fill="url(#bg)"/>
+  <!-- Golden VIP sparkles -->
+  <path d="M40 50 L43 42 L46 50 L54 53 L46 56 L43 64 L40 56 L32 53 Z" fill="#F4B942"/>
+  <path d="M196 52 L198.5 46 L201 52 L207 54.5 L201 57 L198.5 63 L196 57 L190 54.5 Z" fill="#F4B942"/>
+  <circle cx="196" cy="186" r="4" fill="#F4B942" opacity="0.8"/>
+
+  <g filter="url(#sticker)">
+    <!-- White die-cut halo -->
+    <g stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+      <circle cx="76" cy="64" r="20"/>
+      <circle cx="164" cy="64" r="20"/>
+      <ellipse cx="120" cy="98" rx="52" ry="44"/>
+      <ellipse cx="120" cy="154" rx="44" ry="34"/>
+      <rect x="52" y="182" width="136" height="24" rx="8"/>
+    </g>
+
+    <!-- High-altitude VIP Nightstand top -->
+    <rect x="52" y="182" width="136" height="24" rx="8" fill="#A6744C" stroke="#7A5030" stroke-width="2"/>
+    <rect x="60" y="186" width="120" height="5" rx="2.5" fill="#C49268" opacity="0.6"/>
+
+    <!-- Tiny golden VIP crown -->
+    <path d="M100 54 L105 38 L115 47 L120 35 L125 47 L135 38 L140 54 Z" fill="#F4B942" stroke="#C98A12" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Red Valentine bear ears & body -->
+    <circle cx="76" cy="64" r="20" fill="url(#redfur)"/>
+    <circle cx="76" cy="64" r="10.5" fill="#FFC2CE"/>
+    <circle cx="164" cy="64" r="20" fill="url(#redfur)"/>
+    <circle cx="164" cy="64" r="10.5" fill="#FFC2CE"/>
+    <ellipse cx="120" cy="154" rx="44" ry="34" fill="url(#redfur)"/>
+    <ellipse cx="120" cy="98" rx="52" ry="44" fill="url(#redfur)"/>
+
+    <!-- Dignified calm VIP eyes & expression -->
+    <circle cx="98" cy="96" r="6.8" fill="#2A1418"/>
+    <circle cx="96" cy="94" r="2.2" fill="#FFFFFF"/>
+    <circle cx="142" cy="96" r="6.8" fill="#2A1418"/>
+    <circle cx="140" cy="94" r="2.2" fill="#FFFFFF"/>
+    <line x1="90" y1="86" x2="106" y2="87" stroke="#6E1825" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="134" y1="87" x2="150" y2="86" stroke="#6E1825" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="82" cy="108" rx="8.5" ry="5.5" fill="#FF9EB0" opacity="0.7"/>
+    <ellipse cx="158" cy="108" rx="8.5" ry="5.5" fill="#FF9EB0" opacity="0.7"/>
+    <path d="M113 111 Q120 115 127 111" stroke="#3B161C" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+
+    <!-- Heavy plush "KISS" heart pillow held in front! -->
+    <path d="M120 186 C120 186 76 164 76 142 C76 128 88 120 101 120 C110 120 117 125 120 132 C123 125 130 120 139 120 C152 120 164 128 164 142 C164 164 120 186 120 186 Z"
+          fill="#FF85A1" stroke="#E04C6F" stroke-width="2.6" stroke-linejoin="round"/>
+    <text x="120" y="156" text-anchor="middle" fill="#FFFFFF" font-family="ui-rounded, 'SF Pro Rounded', sans-serif" font-weight="900" font-size="22" letter-spacing="1.5">KISS</text>
+
+    <!-- Red paws gripping the sides of the KISS pillow -->
+    <ellipse cx="80" cy="152" rx="11" ry="9" fill="#D93B50"/>
+    <ellipse cx="160" cy="152" rx="11" ry="9" fill="#D93B50"/>
+  </g>
+</svg>

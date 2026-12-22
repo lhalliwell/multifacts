@@ -1325,6 +1325,22 @@ html, body {
   display: block;
 }
 
+.video-coming-soon {
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--cocoa-mid);
+  background: var(--bg);
+  width: 100%;
+}
+
+.video-coming-soon .coming-ico {
+  font-size: 3rem;
+}
+
 .media-error-box {
   padding: 24px 14px;
   font-size: 0.85rem;

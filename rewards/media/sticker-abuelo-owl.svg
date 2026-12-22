@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F6FFF2"/>
+      <stop offset="100%" stop-color="#D4F2CA"/>
+    </radialGradient>
+    <radialGradient id="owl" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#7EE048"/>
+      <stop offset="100%" stop-color="#4EB828"/>
+    </radialGradient>
+    <filter id="sticker" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2F6E1E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="240" height="240" rx="28" fill="url(#bg)"/>
+  <!-- Floating 900 streak flame -->
+  <g transform="translate(174, 34)">
+    <path d="M18 2 C28 14 34 23 30 34 C26 43 10 43 6 34 C2 24 8 15 12 10 C12 16 16 17 18 2 Z" fill="#FF8C24"/>
+    <path d="M18 15 C23 22 25 28 22 34 C20 38 14 38 12 34 C10 29 13 23 18 15 Z" fill="#FFE066"/>
+  </g>
+  <path d="M36 58 L39 50 L42 58 L50 61 L42 64 L39 72 L36 64 L28 61 Z" fill="#F4B942"/>
+
+  <g filter="url(#sticker)">
+    <!-- White die-cut halo -->
+    <g stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+      <circle cx="120" cy="128" r="68"/>
+      <path d="M68 78 L58 46 L90 66 Z"/>
+      <path d="M172 78 L182 46 L150 66 Z"/>
+      <ellipse cx="48" cy="130" rx="18" ry="26" transform="rotate(20 48 130)"/>
+      <ellipse cx="192" cy="118" rx="18" ry="26" transform="rotate(-35 192 118)"/>
+    </g>
+
+    <!-- Ear tufts -->
+    <path d="M68 78 L58 46 L90 66 Z" fill="#58C430"/>
+    <path d="M172 78 L182 46 L150 66 Z" fill="#58C430"/>
+    <!-- Spherical owl body -->
+    <circle cx="120" cy="128" r="68" fill="url(#owl)"/>
+    <!-- Wings (right wing raised trying to look hip!) -->
+    <ellipse cx="48" cy="134" rx="16" ry="25" transform="rotate(18 48 134)" fill="#47AD22"/>
+    <ellipse cx="192" cy="116" rx="16" ry="25" transform="rotate(-38 192 116)" fill="#47AD22"/>
+    <!-- Lighter feather belly scallops -->
+    <path d="M88 156 Q98 166 108 156 M110 162 Q120 172 130 162 M132 156 Q142 166 152 156" stroke="#A6EC82" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Light green face mask -->
+    <circle cx="94" cy="112" r="28" fill="#A2EE7C"/>
+    <circle cx="146" cy="112" r="28" fill="#A2EE7C"/>
+    <!-- Huge unblinking owl eyes -->
+    <circle cx="94" cy="112" r="21" fill="#FFFFFF"/>
+    <circle cx="146" cy="112" r="21" fill="#FFFFFF"/>
+    <circle cx="96" cy="112" r="11" fill="#231F20"/>
+    <circle cx="144" cy="112" r="11" fill="#231F20"/>
+    <circle cx="92" cy="107" r="4.2" fill="#FFFFFF"/>
+    <circle cx="140" cy="107" r="4.2" fill="#FFFFFF"/>
+    <!-- Cool Abuelo reading/shades brows -->
+    <path d="M74 90 Q94 84 110 92" stroke="#317D18" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M130 92 Q146 84 166 90" stroke="#317D18" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Orange beak -->
+    <path d="M110 124 Q120 118 130 124 L120 141 Z" fill="#FFA41B" stroke="#E07B00" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Tiny orange feet -->
+    <ellipse cx="102" cy="196" rx="12" ry="7" fill="#FFA41B"/>
+    <ellipse cx="138" cy="196" rx="12" ry="7" fill="#FFA41B"/>
+  </g>
+</svg>
