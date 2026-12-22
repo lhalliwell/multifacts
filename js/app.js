@@ -36,7 +36,8 @@ import {
   playCorrect,
   playGentleMiss,
   playCelebration,
-  playUnwrap
+  playUnwrap,
+  suspendAudio
 } from './audio.js';
 import { launchConfetti } from './confetti.js';
 
@@ -623,13 +624,30 @@ function showRevealedReward(item, celebrate = false) {
   }
 }
 
-function closeRewardModal() {
-  // Pause any playing video when modal closes
-  const vid = $('reward-media-host').querySelector('video');
+function unloadRewardVideo() {
+  const host = $('reward-media-host');
+  const vid = host ? host.querySelector('video') : null;
   if (vid) {
     vid.pause();
-    vid.currentTime = 0;
+    vid.removeAttribute('src');
+    vid.load();
   }
+  if (host) {
+    host.innerHTML = '';
+  }
+  try {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = null;
+      navigator.mediaSession.playbackState = 'none';
+    }
+    if (navigator.audioSession) {
+      navigator.audioSession.type = 'ambient';
+    }
+  } catch (_) {}
+}
+
+function closeRewardModal() {
+  unloadRewardVideo();
   $('modal-reward').classList.add('hidden');
   renderRewards();
 }
@@ -858,6 +876,20 @@ function bindEvents() {
       else backdrop.classList.add('hidden');
     });
   });
+
+  // Cleanly release video & audio sessions when the iPhone locks or switches apps
+  const onAppBackground = () => {
+    suspendAudio();
+    if (!$('modal-reward').classList.contains('hidden')) {
+      closeRewardModal();
+    } else {
+      unloadRewardVideo();
+    }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) onAppBackground();
+  });
+  window.addEventListener('pagehide', onAppBackground);
 }
 
 /* ==================== UTILS ==================== */

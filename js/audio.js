@@ -5,6 +5,17 @@
 
 let ctx = null;
 let enabled = true;
+let suspendTimer = null;
+
+// Mark Web Audio UI chimes as ambient on iOS Safari so they respect the silent switch
+// and don't trigger a Lock Screen "Now Playing" media card.
+function setAmbientSession() {
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'ambient') {
+      navigator.audioSession.type = 'ambient';
+    }
+  } catch (_) {}
+}
 
 export function setSoundEnabled(val) {
   enabled = Boolean(val);
@@ -14,8 +25,16 @@ export function isSoundEnabled() {
   return enabled;
 }
 
+export function suspendAudio() {
+  clearTimeout(suspendTimer);
+  if (ctx && ctx.state === 'running') {
+    ctx.suspend().catch(() => {});
+  }
+}
+
 function getCtx() {
   if (!enabled) return null;
+  setAmbientSession();
   if (!ctx) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
@@ -24,7 +43,19 @@ function getCtx() {
   if (ctx.state === 'suspended') {
     ctx.resume().catch(() => {});
   }
+  // Auto-suspend after chimes finish so iOS releases the audio session cleanly
+  clearTimeout(suspendTimer);
+  suspendTimer = setTimeout(suspendAudio, 1500);
   return ctx;
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) suspendAudio();
+  });
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', suspendAudio);
 }
 
 function tone(freq, duration, { type = 'sine', volume = 0.14, delay = 0, slideTo = null } = {}) {
