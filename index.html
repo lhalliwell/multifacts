@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Jong Bear's Dojo — Multiplication Practice</title>
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jong Bear" />
+  <meta name="theme-color" content="#FFF8EE" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-label="Home">
+      <header class="top-bar">
+        <div class="pill-group">
+          <div class="stat-pill streak-pill" title="Daily streak">
+            <span class="pill-icon">🔥</span>
+            <span id="home-streak">0</span>
+            <span id="home-streak-unit" class="pill-unit">days</span>
+          </div>
+          <div class="stat-pill star-pill" title="Stars to spend">
+            <span class="pill-icon">⭐</span>
+            <span id="home-stars">0</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-parent" class="icon-btn" type="button" aria-label="Settings" title="Settings">⚙️</button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <div class="brand-heading">
+          <span class="brand-badge">🥋 Karate Club · 1×1 to 10×10</span>
+          <h1>Jong Bear's Dojo</h1>
+        </div>
+
+        <div class="bear-stage">
+          <div id="home-bear" class="bear-tap-target" role="button" tabindex="0" aria-label="Tap Jong Bear"></div>
+          <div id="home-bubble" class="speech-bubble">Button eyes popped open. Boof!</div>
+        </div>
+
+        <div class="home-card">
+          <div class="mastery-mini-row">
+            <div>
+              <div class="mini-label">10×10 Dojo Mastery</div>
+              <div class="mini-sub" id="home-mastery-text">0 of 55 facts strong</div>
+            </div>
+            <div class="mini-pct" id="home-mastery-pct">0%</div>
+          </div>
+          <div class="progress-track">
+            <div id="home-mastery-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <button id="btn-start" class="btn-primary btn-start" type="button">
+            <span>Boof! Start Practice</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== PRACTICE VIEW ==================== -->
+    <section id="view-practice" class="view practice-view" aria-label="Practice round">
+      <header class="practice-top">
+        <button id="btn-quit" class="icon-btn soft-btn" type="button" aria-label="Exit round">✕</button>
+        <div class="practice-progress-wrap">
+          <div class="practice-progress-track">
+            <div id="practice-progress-fill" class="practice-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="practice-meta-row">
+            <span id="practice-counter">1 / 15</span>
+            <span id="practice-retry-tag" class="retry-tag hidden">Rematch!</span>
+            <span id="practice-run-streak" class="run-streak-badge hidden">🔥 3</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="practice-stage">
+        <div class="practice-bear-row">
+          <div id="practice-bear" class="practice-bear-slot"></div>
+          <div id="practice-msg" class="practice-speech">Let's go!</div>
+        </div>
+
+        <div id="question-card" class="question-card">
+          <div class="equation-row">
+            <span id="q-left" class="eq-num">7</span>
+            <span class="eq-op">×</span>
+            <span id="q-right" class="eq-num">8</span>
+            <span class="eq-eq">=</span>
+            <span id="q-input" class="eq-answer empty">?</span>
+          </div>
+
+          <!-- Feedback overlay inside card when wrong -->
+          <div id="miss-panel" class="miss-panel hidden">
+            <div class="miss-correct-line">
+              <span id="miss-answer-eq">7 × 8 = <strong>56</strong></span>
+            </div>
+            <p id="miss-tip" class="miss-tip"></p>
+            <p class="miss-requeue">We'll rematch this one in a moment 🥋</p>
+            <button id="btn-got-it" class="btn-primary btn-got-it" type="button">Got it! KI-YA! →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom big iPhone number pad (zero iOS keyboard pop-up) -->
+      <div id="numpad" class="numpad" role="group" aria-label="Number pad">
+        <button type="button" class="pad-key" data-digit="1">1</button>
+        <button type="button" class="pad-key" data-digit="2">2</button>
+        <button type="button" class="pad-key" data-digit="3">3</button>
+        <button type="button" class="pad-key" data-digit="4">4</button>
+        <button type="button" class="pad-key" data-digit="5">5</button>
+        <button type="button" class="pad-key" data-digit="6">6</button>
+        <button type="button" class="pad-key" data-digit="7">7</button>
+        <button type="button" class="pad-key" data-digit="8">8</button>
+        <button type="button" class="pad-key" data-digit="9">9</button>
+        <button type="button" class="pad-key pad-del" data-action="del" aria-label="Delete">⌫</button>
+        <button type="button" class="pad-key" data-digit="0">0</button>
+        <button type="button" class="pad-key pad-go" data-action="go" aria-label="Check answer">✓</button>
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY VIEW ==================== -->
+    <section id="view-summary" class="view" aria-label="Round complete">
+      <main class="summary-main">
+        <div id="summary-bear" class="summary-bear"></div>
+        <h2 id="summary-title">Round Complete!</h2>
+        <p id="summary-sub" class="summary-sub">Bear hug for your hard work!</p>
+
+        <div class="summary-stats-grid">
+          <div class="summary-stat">
+            <div class="s-val" id="sum-accuracy">100%</div>
+            <div class="s-lbl">First Try</div>
+          </div>
+          <div class="summary-stat highlight-star">
+            <div class="s-val" id="sum-stars">+18 ⭐</div>
+            <div class="s-lbl">Stars Earned</div>
+          </div>
+          <div class="summary-stat">
+            <div class="s-val" id="sum-streak">🔥 1</div>
+            <div class="s-lbl">Day Streak</div>
+          </div>
+        </div>
+
+        <div id="summary-unlocks" class="summary-unlocks hidden">
+          <div class="unlock-banner-title">🎁 New Surprise Unlocked!</div>
+          <div id="summary-unlock-list" class="summary-unlock-list"></div>
+        </div>
+
+        <div id="summary-tricky-box" class="summary-tricky hidden">
+          <div class="tricky-title">🥋 Rematches for next training:</div>
+          <div id="summary-tricky-chips" class="tricky-chips"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button id="btn-play-again" class="btn-primary" type="button">Train Again! (Boof!)</button>
+          <button id="btn-go-rewards" class="btn-secondary" type="button">Open Treasure Box 🎁</button>
+          <button id="btn-go-home" class="btn-ghost" type="button">Back to Dojo</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== 10x10 MASTERY GRID VIEW ==================== -->
+    <section id="view-grid" class="view" aria-label="Mastery grid">
+      <header class="sub-header">
+        <h2>10×10 Dojo Grid</h2>
+        <span id="grid-count-pill" class="count-pill">0 / 55 strong</span>
+      </header>
+
+      <main class="grid-main">
+        <div class="grid-summary-bar" id="grid-summary-bar">
+          <span>🔥 <b id="grid-streak">0</b> day streak</span>
+          <span>⭐ <b id="grid-stars">0</b> stars</span>
+          <span>🌟 <b id="grid-perfects">0</b> perfect</span>
+        </div>
+
+        <p class="grid-helper">Tap any square to see the trick or pin it for your next round.</p>
+
+        <div class="legend-row">
+          <span class="leg"><i class="dot box-0"></i>New</span>
+          <span class="leg"><i class="dot box-1"></i>Oh, fluff!</span>
+          <span class="leg"><i class="dot box-2"></i>Training</span>
+          <span class="leg"><i class="dot box-3"></i>Strong</span>
+          <span class="leg"><i class="dot box-4"></i>Black Belt</span>
+        </div>
+
+        <div id="mastery-grid" class="mastery-grid" role="grid" aria-label="10 by 10 multiplication mastery grid"></div>
+      </main>
+    </section>
+
+    <!-- ==================== TREASURE BOX / REWARDS VIEW ==================== -->
+    <section id="view-rewards" class="view" aria-label="Treasure Box">
+      <header class="sub-header">
+        <h2>Treasure Box</h2>
+        <div class="stat-pill star-pill">
+          <span class="pill-icon">⭐</span>
+          <span id="rewards-stars">0</span>
+        </div>
+      </header>
+
+      <div id="rewards-preview-banner" class="preview-banner hidden">
+        Preview Mode ON
+      </div>
+
+      <main class="rewards-main">
+        <div id="rewards-grid" class="rewards-grid"></div>
+      </main>
+    </section>
+
+    <!-- ==================== BOTTOM NAV BAR ==================== -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation">
+      <button type="button" class="nav-btn active" data-view="home">
+        <span class="nav-ico">🧸</span>
+        <span class="nav-txt">Dojo</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="grid">
+        <span class="nav-ico">🥋</span>
+        <span class="nav-txt">10×10 Grid</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="rewards">
+        <span class="nav-ico-wrap">
+          <span class="nav-ico">🎁</span>
+          <span id="nav-reward-dot" class="nav-dot hidden"></span>
+        </span>
+        <span class="nav-txt">Treasures</span>
+      </button>
+    </nav>
+
+    <!-- ==================== FACT DETAIL SHEET ==================== -->
+    <div id="modal-fact" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sheet-card">
+        <button type="button" class="modal-close" data-close="modal-fact" aria-label="Close">✕</button>
+        <div class="fact-sheet-eq" id="sheet-eq">7 × 8 = 56</div>
+        <div class="fact-sheet-badge" id="sheet-status">Growing</div>
+        <div class="fact-sheet-stats" id="sheet-stats"></div>
+        <p class="fact-sheet-tip" id="sheet-tip"></p>
+        <button id="btn-pin-fact" class="btn-primary" type="button">📌 Practice this one next!</button>
+      </div>
+    </div>
+
+    <!-- ==================== REWARD SHOWCASE / UNWRAP MODAL ==================== -->
+    <div id="modal-reward" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="reward-modal-card">
+        <button type="button" class="modal-close" data-close="modal-reward" aria-label="Close">✕</button>
+
+        <!-- Unwrap gift teaser step -->
+        <div id="reward-unwrap-stage" class="unwrap-stage hidden">
+          <div class="unwrap-gift-box" id="btn-unwrap-tap" role="button" tabindex="0">🎁</div>
+          <h3 id="unwrap-heading">You unlocked a surprise!</h3>
+          <p class="unwrap-hint">Tap the gift box to open it!</p>
+        </div>
+
+        <!-- Revealed reward photocard / video -->
+        <div id="reward-reveal-stage" class="reveal-stage hidden">
+          <div id="reward-rarity-pill" class="rarity-pill">Common</div>
+          <div id="reward-media-host"></div>
+          <h3 id="reward-modal-title">Title</h3>
+          <p id="reward-modal-sub" class="reward-modal-sub"></p>
+          <p id="reward-modal-msg" class="reward-modal-msg"></p>
+          <button type="button" class="btn-primary" data-close="modal-reward">Awesome!</button>
+        </div>
+
+        <!-- Locked reward info / buy with stars -->
+        <div id="reward-locked-stage" class="locked-stage hidden">
+          <div class="locked-big-gift">🔒</div>
+          <h3 id="locked-title">Locked Surprise</h3>
+          <p id="locked-requirement" class="locked-req"></p>
+          <div id="locked-progress" class="locked-progress"></div>
+          <button id="btn-buy-reward" class="btn-primary hidden" type="button">Unlock for 20 ⭐</button>
+          <button type="button" class="btn-ghost" data-close="modal-reward">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS MODAL ==================== -->
+    <div id="modal-parent" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="sheet-card parent-sheet">
+        <button type="button" class="modal-close" data-close="modal-parent" aria-label="Close">✕</button>
+        <h3>Settings ⚙️</h3>
+
+        <div class="parent-section">
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">Preview All Treasures</div>
+              <div class="toggle-sub">Temporarily show all locked items</div>
+            </div>
+            <input type="checkbox" id="chk-preview-all" />
+          </label>
+        </div>
+
+        <div class="parent-section parent-btn-row">
+          <button id="btn-export-data" class="btn-secondary small-btn" type="button">Export Backup</button>
+          <button id="btn-import-data" class="btn-secondary small-btn" type="button">Import Backup</button>
+          <input id="file-import-data" type="file" accept="application/json" class="hidden" />
+        </div>
+
+        <div class="parent-section">
+          <button id="btn-reset-data" class="btn-danger-ghost" type="button">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

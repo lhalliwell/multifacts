@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7EA"/>
+      <stop offset="100%" stop-color="#F6E3C5"/>
+    </linearGradient>
+    <radialGradient id="fur" cx="45%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#BC865E"/>
+      <stop offset="100%" stop-color="#9A643F"/>
+    </radialGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#377ED6"/>
+      <stop offset="100%" stop-color="#1E5AA8"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#bg)"/>
+  <circle cx="28" cy="34" r="3" fill="#F4B942" opacity="0.7"/>
+  <circle cx="152" cy="40" r="3.5" fill="#F4B942" opacity="0.7"/>
+  <circle cx="146" cy="146" r="2.5" fill="#F59CAE" opacity="0.75"/>
+  <!-- Ears -->
+  <circle cx="46" cy="68" r="20" fill="url(#fur)"/>
+  <circle cx="46" cy="68" r="10.5" fill="#E6C3A1"/>
+  <circle cx="134" cy="68" r="20" fill="url(#fur)"/>
+  <circle cx="134" cy="68" r="10.5" fill="#E6C3A1"/>
+  <!-- Head -->
+  <ellipse cx="90" cy="105" rx="57" ry="50" fill="url(#fur)"/>
+  <!-- Backwards blue cap -->
+  <path d="M118 59 Q144 56 150 65 Q146 74 122 71 Z" fill="#184C91"/>
+  <path d="M52 68 C54 40 72 34 90 34 C108 34 126 40 128 68 Q90 60 52 68 Z" fill="url(#cap)"/>
+  <path d="M77 63 A13 10 0 0 1 103 63 Z" fill="#A9744D"/>
+  <rect x="78" y="59" width="24" height="4.2" rx="2" fill="#174785"/>
+  <ellipse cx="90" cy="35" rx="6" ry="3.2" fill="#174785"/>
+  <!-- Sprout poking out top of cap -->
+  <path d="M90 35 Q89 22 90 16" stroke="#53A548" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+  <path d="M90 21 C78 18 70 10 76 6 C82 2 90 11 90 21 Z" fill="#70C45E"/>
+  <path d="M90 19 C102 16 109 8 104 4 C98 1 90 10 90 19 Z" fill="#59B349"/>
+  <!-- Eyes -->
+  <path d="M60 91 Q68 86 76 91" stroke="#6E4125" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M104 91 Q112 86 120 91" stroke="#6E4125" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <circle cx="68" cy="101" r="7" fill="#2C1B12"/>
+  <circle cx="65.5" cy="98.5" r="2.3" fill="#FFF"/>
+  <circle cx="70.5" cy="104" r="2" fill="#C48F65"/>
+  <circle cx="112" cy="101" r="7" fill="#2C1B12"/>
+  <circle cx="109.5" cy="98.5" r="2.3" fill="#FFF"/>
+  <circle cx="114.5" cy="104" r="2" fill="#C48F65"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="52" cy="115" rx="10" ry="7" fill="#F59CAE" opacity="0.72"/>
+  <ellipse cx="128" cy="115" rx="10" ry="7" fill="#F59CAE" opacity="0.72"/>
+  <!-- Sweet smile -->
+  <path d="M82 117 Q90 125 98 117" stroke="#3B2316" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,181 @@
+{
+  "version": 2,
+  "categories": [
+    { "id": "all", "label": "All", "emoji": "✨" },
+    { "id": "cards", "label": "Photocards", "emoji": "🃏" },
+    { "id": "videos", "label": "Videos", "emoji": "🎬" },
+    { "id": "stickers", "label": "Stickers", "emoji": "🧸" }
+  ],
+  "items": [
+    {
+      "id": "sprout-welcome",
+      "title": "Baby Sprout Bear",
+      "subtitle": "Your very first BearFacts photocard!",
+      "category": "cards",
+      "type": "card",
+      "art": "sprout-bear",
+      "accent": "#FCE7C8",
+      "badgeEmoji": "🌱",
+      "rarity": "common",
+      "message": "Your math sprout has officially started growing!",
+      "unlock": {
+        "type": "sessions",
+        "count": 1,
+        "label": "Finish 1 round"
+      }
+    },
+    {
+      "id": "honey-snack",
+      "title": "Honey Biscuit Break",
+      "subtitle": "Bear's favorite study snack",
+      "category": "stickers",
+      "type": "card",
+      "art": "honey-jar",
+      "accent": "#FFF1BF",
+      "badgeEmoji": "🍯",
+      "rarity": "common",
+      "message": "Sweet work! Even bears need honey breaks.",
+      "unlock": {
+        "type": "stars",
+        "cost": 30,
+        "label": "Unlock with 30 stars"
+      }
+    },
+    {
+      "id": "streak-3",
+      "title": "3-Day Sprout Dance",
+      "subtitle": "Three days in a row!",
+      "category": "cards",
+      "type": "card",
+      "art": "party-bear",
+      "accent": "#E3F6DF",
+      "badgeEmoji": "🔥",
+      "rarity": "rare",
+      "message": "3 days straight! Your sprout is practically blooming!",
+      "unlock": {
+        "type": "streakDays",
+        "count": 3,
+        "label": "Reach a 3-day streak"
+      }
+    },
+    {
+      "id": "apple-crunch",
+      "title": "Super Strong Apple",
+      "subtitle": "A crisp red apple split right in half!",
+      "category": "cards",
+      "type": "card",
+      "art": "apple-star",
+      "accent": "#FFE0E6",
+      "badgeEmoji": "🍎",
+      "rarity": "rare",
+      "message": "Strong voice, strong brain, strong multiplication!",
+      "unlock": {
+        "type": "perfectRound",
+        "count": 1,
+        "label": "Get 100% on a round"
+      }
+    },
+    {
+      "id": "garden-15",
+      "title": "First Sprouts Garden",
+      "subtitle": "15 facts turning green on your grid!",
+      "category": "stickers",
+      "type": "card",
+      "art": "flower-sprout",
+      "accent": "#E4F8E0",
+      "badgeEmoji": "🌸",
+      "rarity": "common",
+      "message": "15 facts strong already — your garden is growing fast!",
+      "unlock": {
+        "type": "masteredFacts",
+        "count": 15,
+        "label": "Get 15 strong facts"
+      }
+    },
+    {
+      "id": "cozy-hoodie",
+      "title": "Cozy Bear Pajamas",
+      "subtitle": "Ready for a chill practice session",
+      "category": "stickers",
+      "type": "card",
+      "art": "cozy-moon",
+      "accent": "#E6ECFF",
+      "badgeEmoji": "🌙",
+      "rarity": "common",
+      "message": "Sleepy bear still knows 7 × 8 = 56!",
+      "unlock": {
+        "type": "stars",
+        "cost": 55,
+        "label": "Unlock with 55 stars"
+      }
+    },
+    {
+      "id": "sailor-bear",
+      "title": "Treasure Sailor Bear",
+      "subtitle": "Ahoy! Sailing the 10×10 seas",
+      "category": "cards",
+      "type": "card",
+      "art": "sailor-bear",
+      "accent": "#DFF2FF",
+      "badgeEmoji": "⚓",
+      "rarity": "special",
+      "message": "Captain Bear salutes your math skills!",
+      "unlock": {
+        "type": "stars",
+        "cost": 80,
+        "label": "Unlock with 80 stars"
+      }
+    },
+    {
+      "id": "garden-35",
+      "title": "Trophy Bear",
+      "subtitle": "Over half the 10×10 grid is strong!",
+      "category": "stickers",
+      "type": "card",
+      "art": "trophy-bear",
+      "accent": "#FFECC7",
+      "badgeEmoji": "🏆",
+      "rarity": "special",
+      "message": "35 strong facts! You're cruising toward the finish line!",
+      "unlock": {
+        "type": "masteredFacts",
+        "count": 35,
+        "label": "Get 35 strong facts"
+      }
+    },
+    {
+      "id": "superstar-mic",
+      "title": "Main Vocal Bear",
+      "subtitle": "Hitting the high notes & high scores!",
+      "category": "cards",
+      "type": "card",
+      "art": "mic-bear",
+      "accent": "#F6E4FF",
+      "badgeEmoji": "🎤",
+      "rarity": "special",
+      "message": "Encore! Encore! That was legendary!",
+      "unlock": {
+        "type": "stars",
+        "cost": 110,
+        "label": "Unlock with 110 stars"
+      }
+    },
+    {
+      "id": "grand-master",
+      "title": "Golden Sprout Crown",
+      "subtitle": "Every single 1×1 to 10×10 fact strong!",
+      "category": "cards",
+      "type": "card",
+      "art": "crown-bear",
+      "accent": "#FFF0B3",
+      "badgeEmoji": "👑",
+      "rarity": "legendary",
+      "message": "All 55 multiplication facts conquered!!",
+      "unlock": {
+        "type": "masteredFacts",
+        "count": 55,
+        "label": "Get all 55 facts strong"
+      }
+    }
+  ]
+}
